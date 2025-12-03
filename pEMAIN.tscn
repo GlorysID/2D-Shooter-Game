@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://ehytxroyufk1"]
+
+[ext_resource type="Script" uid="uid://ck1jxvk5pcls0" path="res://pEMAIN.gd" id="1_52vop"]
+[ext_resource type="PackedScene" uid="uid://pbmyh1qru7p" path="res://characters/happy_boo/happy_boo.tscn" id="1_vs755"]
+[ext_resource type="PackedScene" uid="uid://3ps6e2jn51pn" path="res://pistol.tscn" id="3_jcwc3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3mrds"]
+radius = 43.0465
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kyekc"]
+radius = 59.0339
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kyekc"]
+bg_color = Color(0.0562497, 0.269531, 0.0289818, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0b2up"]
+bg_color = Color(1, 0.219941, 0, 1)
+
+[node name="Pemain" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_52vop")
+
+[node name="HappyBoo" parent="." instance=ExtResource("1_vs755")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3, -42)
+shape = SubResource("CircleShape2D_3mrds")
+
+[node name="pistol" parent="." instance=ExtResource("3_jcwc3")]
+position = Vector2(-45, -28)
+rotation = -6.28319
+
+[node name="pistol2" parent="." instance=ExtResource("3_jcwc3")]
+position = Vector2(-45, -28)
+rotation = -6.28319
+
+[node name="Pistol" parent="pistol2/PosisiPistol" index="0"]
+position = Vector2(96, -0.999546)
+
+[node name="AreaPemainTerluka" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPemainTerluka"]
+position = Vector2(0, -29)
+shape = SubResource("CircleShape2D_kyekc")
+debug_color = Color(0.389347, 0.134914, 0, 0.42)
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_left = -166.0
+offset_top = -144.0
+offset_right = 167.0
+offset_bottom = -117.0
+theme_override_styles/background = SubResource("StyleBoxFlat_kyekc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0b2up")
+value = 100.0
+show_percentage = false
+
+[editable path="pistol"]
+[editable path="pistol2"]

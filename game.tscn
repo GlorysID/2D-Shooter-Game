@@ -1,0 +1,263 @@
+[gd_scene load_steps=9 format=3 uid="uid://ch2ctb028egcv"]
+
+[ext_resource type="PackedScene" uid="uid://ehytxroyufk1" path="res://pEMAIN.tscn" id="1_7o5gy"]
+[ext_resource type="Script" uid="uid://dprxtbdassj2g" path="res://game.gd" id="1_fc0e3"]
+[ext_resource type="FontFile" uid="uid://bj303pox7lg8a" path="res://Boldonse/Boldonse-Regular.ttf" id="2_7jktm"]
+[ext_resource type="PackedScene" uid="uid://t6vc5gcmkex3" path="res://pohon.tscn" id="3_80jgb"]
+[ext_resource type="PackedScene" uid="uid://d2l4f27q5ppyn" path="res://musuh.tscn" id="3_0124y"]
+[ext_resource type="Script" uid="uid://bphr0uqxvcykf" path="res://text_score.gd" id="3_ryrav"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryrav"]
+bg_color = Color(0.789063, 0.33158, 0.134052, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="Curve2D" id="Curve2D_feb5d"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -62, -88, 0, 0, 0, 0, 1957, -112, 0, 0, 0, 0, 1992, 1155, 0, 0, 0, 0, -42, 1136.1, 0, 0, 0, 0, -62, -88)
+}
+point_count = 5
+
+[node name="Game" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_fc0e3")
+
+[node name="ui" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Bg" type="ColorRect" parent="ui"]
+offset_top = -6.0
+offset_right = 1925.0
+offset_bottom = 1099.0
+color = Color(0.258824, 0.729412, 0.780392, 1)
+
+[node name="Score" type="CanvasLayer" parent="ui"]
+
+[node name="Control" type="Control" parent="ui/Score"]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TextScore" type="Label" parent="ui/Score/Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -26.0
+offset_right = 26.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_7jktm")
+theme_override_font_sizes/font_size = 50
+text = "000
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_ryrav")
+
+[node name="LayarGameOver" type="CanvasLayer" parent="."]
+process_mode = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="LayarGameOver"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.258824, 0.27451, 0.298039, 0.521569)
+
+[node name="Label" type="Label" parent="LayarGameOver/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -777.0
+offset_top = -419.0
+offset_right = 771.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_7jktm")
+theme_override_font_sizes/font_size = 211
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LayarGameOver/ColorRect"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 568.0
+offset_right = 1198.0
+offset_bottom = 770.0
+
+[node name="ButtonMain" type="Button" parent="LayarGameOver/ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7jktm")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ryrav")
+text = "Restart
+"
+
+[node name="ButtonKeluar" type="Button" parent="LayarGameOver/ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7jktm")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ryrav")
+text = "Keluar"
+
+[node name="Label" type="Label" parent="LayarGameOver"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+
+[node name="LayarPause" type="CanvasLayer" parent="."]
+process_mode = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="LayarPause"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.258824, 0.27451, 0.298039, 0.521569)
+
+[node name="Label" type="Label" parent="LayarPause/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -777.0
+offset_top = -419.0
+offset_right = 771.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_7jktm")
+theme_override_font_sizes/font_size = 211
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LayarPause/ColorRect"]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 568.0
+offset_right = 1198.0
+offset_bottom = 770.0
+
+[node name="ButtonLanjut" type="Button" parent="LayarPause/ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7jktm")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ryrav")
+text = "Continue
+"
+
+[node name="ButtonKeluar" type="Button" parent="LayarPause/ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7jktm")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ryrav")
+text = "Keluar
+"
+
+[node name="Label" type="Label" parent="LayarPause"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+
+[node name="Pemain" parent="." instance=ExtResource("1_7o5gy")]
+position = Vector2(1007, 612)
+
+[node name="Camera2D" type="Camera2D" parent="Pemain"]
+
+[node name="TitikMusuhMuncul" type="Path2D" parent="Pemain"]
+position = Vector2(-1007, -564.586)
+scale = Vector2(1, 0.959055)
+curve = SubResource("Curve2D_feb5d")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Pemain/TitikMusuhMuncul"]
+unique_name_in_owner = true
+position = Vector2(-62, -88)
+rotation = -0.0118865
+
+[node name="Timer" type="Timer" parent="Pemain/TitikMusuhMuncul"]
+wait_time = 0.5
+autostart = true
+
+[node name="TitikMunculPowerup" type="Path2D" parent="Pemain"]
+position = Vector2(-935.234, -569.724)
+scale = Vector2(0.963973, 0.913181)
+curve = SubResource("Curve2D_feb5d")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Pemain/TitikMunculPowerup"]
+position = Vector2(-62, -88)
+rotation = -0.0118865
+
+[node name="TimerPowerup" type="Timer" parent="Pemain/TitikMunculPowerup"]
+wait_time = 0.5
+autostart = true
+
+[node name="Pohon" parent="." instance=ExtResource("3_80jgb")]
+position = Vector2(569, 565)
+
+[node name="Pohon" parent="Pohon" instance=ExtResource("3_80jgb")]
+position = Vector2(433, 247)
+
+[node name="Pohon" parent="Pohon/Pohon" instance=ExtResource("3_80jgb")]
+position = Vector2(377, -412)
+
+[node name="musuh" parent="." instance=ExtResource("3_0124y")]
+position = Vector2(437, 848)
+
+[node name="musuh2" parent="." instance=ExtResource("3_0124y")]
+position = Vector2(322, 108)
+
+[node name="musuh3" parent="." instance=ExtResource("3_0124y")]
+position = Vector2(700, 257)
+
+[node name="musuh4" parent="." instance=ExtResource("3_0124y")]
+position = Vector2(329, 249)
+
+[node name="musuh5" parent="." instance=ExtResource("3_0124y")]
+position = Vector2(1186, 198)
+
+[node name="musuh6" parent="." instance=ExtResource("3_0124y")]
+position = Vector2(1407, 691)
+
+[node name="musuh7" parent="." instance=ExtResource("3_0124y")]
+position = Vector2(1557, 253)
+
+[node name="musuh8" parent="." instance=ExtResource("3_0124y")]
+position = Vector2(1664, 732)
+
+[node name="musuh9" parent="." instance=ExtResource("3_0124y")]
+position = Vector2(1825, 239)
+
+[connection signal="pressed" from="LayarGameOver/ColorRect/VBoxContainer/ButtonMain" to="." method="_on_button_main_pressed"]
+[connection signal="pressed" from="LayarGameOver/ColorRect/VBoxContainer/ButtonKeluar" to="." method="_on_button_keluar_pressed"]
+[connection signal="pressed" from="LayarPause/ColorRect/VBoxContainer/ButtonLanjut" to="." method="_on_button_lanjut_pressed"]
+[connection signal="pressed" from="LayarPause/ColorRect/VBoxContainer/ButtonKeluar" to="." method="_on_button_keluar_pressed"]
+[connection signal="darah_habis" from="Pemain" to="." method="_on_pemain_darah_habis"]
+[connection signal="timeout" from="Pemain/TitikMusuhMuncul/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Pemain/TitikMunculPowerup/TimerPowerup" to="." method="_on_timer_powerup_timeout"]

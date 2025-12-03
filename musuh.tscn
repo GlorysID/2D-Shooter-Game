@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://d2l4f27q5ppyn"]
+
+[ext_resource type="PackedScene" uid="uid://ogik4s70pgwl" path="res://characters/slime/slime.tscn" id="1_7a1at"]
+[ext_resource type="Script" uid="uid://b6ckio71o8naa" path="res://musuh.gd" id="1_dv60l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l2mc1"]
+radius = 45.3982
+
+[node name="musuh" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_dv60l")
+
+[node name="Slime" parent="." instance=ExtResource("1_7a1at")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -29)
+shape = SubResource("CircleShape2D_l2mc1")
